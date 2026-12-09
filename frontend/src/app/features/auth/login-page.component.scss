@@ -1,0 +1,274 @@
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 680px) 1fr;
+  min-height: 100vh;
+  background: var(--via-bg-surface);
+}
+
+.brand-panel {
+  background-color: var(--via-petrol-900);
+  background-image:
+    linear-gradient(
+      175deg,
+      rgba(11, 37, 46, 0.90) 0%,
+      rgba(11, 37, 46, 0.62) 42%,
+      rgba(11, 37, 46, 0.36) 66%,
+      rgba(11, 37, 46, 0.92) 100%
+    ),
+    url('/cars/login-hero.jpg');
+  background-size: cover;
+  background-position: center 68%;
+  color: var(--via-text-on-dark);
+  padding: 48px 56px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  color: var(--via-accent);
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.brand-name {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.brand-body {
+  max-width: 520px;
+
+  h1 {
+    margin: 0 0 24px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--via-text-on-dark);
+  }
+}
+
+.brand-subtitle {
+  margin: 0 0 32px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #bdd2da;
+}
+
+.benefits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: #e0ebef;
+  }
+
+  mat-icon {
+    color: var(--via-accent);
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.brand-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fleet-highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(11, 37, 46, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.fleet-highlight-thumb {
+  width: 72px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f4f6f8;
+}
+
+.fleet-highlight-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  span {
+    font-size: 12px;
+    color: #cde0e7;
+  }
+}
+
+.fleet-highlight-eyebrow {
+  font-size: 10px !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--via-accent) !important;
+}
+
+.brand-footer {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--via-text-on-dark-caption);
+}
+
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--via-bg-surface);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 480px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--via-text-primary);
+  }
+}
+
+.auth-eyebrow {
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--via-primary);
+}
+
+.auth-subtitle {
+  margin: 0 0 28px;
+  font-size: 15px;
+  color: var(--via-text-secondary);
+}
+
+.session-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--via-radius-sm);
+  background: var(--via-info-bg);
+  color: var(--via-info-text);
+  font-size: 13px;
+}
+
+.login-error {
+  margin-bottom: 18px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.submit-btn {
+  margin-top: 8px;
+  width: 100%;
+  height: 48px !important;
+  border-radius: var(--via-radius-pill) !important;
+  background-color: var(--via-primary) !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.register-btn {
+  width: 100%;
+  height: 46px !important;
+  border-radius: var(--via-radius-pill) !important;
+  border-color: var(--via-border-strong) !important;
+  color: var(--via-primary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.btn-spinner {
+  display: inline-block;
+}
+
+.auth-footnote {
+  margin: 24px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--via-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 32px 24px;
+    gap: 16px;
+  }
+
+  .brand-body {
+    h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+  }
+
+  .benefits-list,
+  .fleet-highlight,
+  .brand-footer {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 32px 24px;
+    align-items: flex-start;
+  }
+}

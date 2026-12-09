@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: locadora-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-locadoradb}
+      POSTGRES_USER: ${DB_USERNAME:-locadora}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-locadora123}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-locadora} -d ${DB_NAME:-locadoradb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    expose:
+      - "5432"
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: locadora-api
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-locadoradb}
+      DB_USERNAME: ${DB_USERNAME:-locadora}
+      DB_PASSWORD: ${DB_PASSWORD:-locadora123}
+      JWT_SECRET: ${JWT_SECRET:-dGhpc2lzYXNlY3JldGtleWZvcmxvY2Fkb3JhYXBpand0dG9rZW5zZWN1cml0eTI1Ng==}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-admin@locadora.uea.edu.br}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-admin123}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: locadora-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+    name: locadora_pgdata

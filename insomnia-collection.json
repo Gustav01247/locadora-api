@@ -1,0 +1,520 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-30T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_locadora_api",
+      "parentId": null,
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "Locadora API",
+      "description": "Coleção de testes da API REST de Locação de Veículos (UEA)",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "Ambiente Local",
+      "data": {
+        "baseUrl": "http://localhost:8080",
+        "token": ""
+      },
+      "dataPropertyOrder": {
+        "&": ["baseUrl", "token"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1701300000000,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_auth",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "1. Autenticação",
+      "description": "Endpoints públicos para login e emissão de tokens JWT",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_auth_admin",
+      "parentId": "fld_auth",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/auth/token",
+      "name": "POST /api/auth/token - Login Admin",
+      "description": "Autentica o Administrador e retorna token Bearer válido por 15 minutos",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@locadora.uea.edu.br\",\n  \"senha\": \"admin123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_auth_atendente",
+      "parentId": "fld_auth",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/auth/token",
+      "name": "POST /api/auth/token - Login Atendente",
+      "description": "Autentica o Atendente com perfil ROLE_ATENDENTE",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"atendente@locadora.uea.edu.br\",\n  \"senha\": \"atendente123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -900,
+      "_type": "request"
+    },
+    {
+      "_id": "req_auth_cliente",
+      "parentId": "fld_auth",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/auth/token",
+      "name": "POST /api/auth/token - Login Cliente",
+      "description": "Autentica o Cliente com perfil ROLE_CLIENTE",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"cliente@locadora.uea.edu.br\",\n  \"senha\": \"cliente123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_categorias",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "2. Categorias",
+      "description": "Gerenciamento de categorias de veículos",
+      "metaSortKey": -900,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_cat_criar",
+      "parentId": "fld_categorias",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/categorias",
+      "name": "POST /api/categorias - Criar Categoria (Admin)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Picape 4x4\",\n  \"valorDiaria\": 380.00\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_cat_listar",
+      "parentId": "fld_categorias",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/categorias",
+      "name": "GET /api/categorias - Listar Categorias",
+      "method": "GET",
+      "parameters": [
+        { "name": "page", "value": "0" },
+        { "name": "size", "value": "20" }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -900,
+      "_type": "request"
+    },
+    {
+      "_id": "req_cat_obter",
+      "parentId": "fld_categorias",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/categorias/1",
+      "name": "GET /api/categorias/{codigo} - Buscar por Código",
+      "method": "GET",
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -800,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_veiculos",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "3. Veículos",
+      "description": "Gestão da frota e disponibilidade de veículos",
+      "metaSortKey": -800,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_veic_criar",
+      "parentId": "fld_veiculos",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/veiculos",
+      "name": "POST /api/veiculos - Cadastrar Veículo",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"placa\": \"MAN2026\",\n  \"modelo\": \"Hilux SRV\",\n  \"marca\": \"Toyota\",\n  \"ano\": 2024,\n  \"status\": \"DISPONIVEL\",\n  \"categoriaCodigo\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_veic_listar",
+      "parentId": "fld_veiculos",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/veiculos",
+      "name": "GET /api/veiculos - Listar com Filtros Dinâmicos",
+      "method": "GET",
+      "parameters": [
+        { "name": "modelo", "value": "Onix", "disabled": true },
+        { "name": "status", "value": "DISPONIVEL", "disabled": true },
+        { "name": "categoriaCodigo", "value": "1", "disabled": true },
+        { "name": "page", "value": "0" },
+        { "name": "size", "value": "20" }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -900,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_clientes",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "4. Clientes",
+      "description": "Cadastro e gerenciamento de clientes com endereço embutido",
+      "metaSortKey": -700,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_cli_criar",
+      "parentId": "fld_clientes",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/clientes",
+      "name": "POST /api/clientes - Cadastrar Cliente",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Paula Medeiros\",\n  \"cnh\": \"88776655443\",\n  \"telefone\": \"(92) 98888-7777\",\n  \"ativo\": true,\n  \"endereco\": {\n    \"logradouro\": \"Rua Recife\",\n    \"numero\": \"500\",\n    \"complemento\": \"Apto 101\",\n    \"bairro\": \"Adrianópolis\",\n    \"cep\": \"69057-002\",\n    \"cidade\": \"Manaus\",\n    \"estado\": \"AM\"\n  }\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_listar",
+      "parentId": "fld_clientes",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/clientes",
+      "name": "GET /api/clientes - Listar Clientes (Filtro nome / CNH)",
+      "method": "GET",
+      "parameters": [
+        { "name": "nome", "value": "Carlos", "disabled": true },
+        { "name": "cnh", "value": "12345678900", "disabled": true },
+        { "name": "page", "value": "0" },
+        { "name": "size", "value": "20" }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -900,
+      "_type": "request"
+    },
+    {
+      "_id": "req_cli_ativo",
+      "parentId": "fld_clientes",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/clientes/1/ativo",
+      "name": "PATCH /api/clientes/{codigo}/ativo - Ativar/Inativar",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ativo\": false\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -800,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_reservas",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "5. Reservas",
+      "description": "Ciclo de vida, agendamento e cancelamentos",
+      "metaSortKey": -600,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_res_criar",
+      "parentId": "fld_reservas",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/reservas",
+      "name": "POST /api/reservas - Criar Reserva (PENDENTE)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"clienteCodigo\": 1,\n  \"veiculoCodigo\": 1,\n  \"dataRetirada\": \"2026-12-01\",\n  \"dataDevolucao\": \"2026-12-05\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_res_listar",
+      "parentId": "fld_reservas",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/reservas",
+      "name": "GET /api/reservas - Listar com Filtros Combinados",
+      "method": "GET",
+      "parameters": [
+        { "name": "status", "value": "PENDENTE", "disabled": true },
+        { "name": "clienteCodigo", "value": "1", "disabled": true },
+        { "name": "veiculoCodigo", "value": "1", "disabled": true },
+        { "name": "dataInicio", "value": "2026-12-01", "disabled": true },
+        { "name": "dataFim", "value": "2026-12-05", "disabled": true },
+        { "name": "page", "value": "0" },
+        { "name": "size", "value": "20" }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -900,
+      "_type": "request"
+    },
+    {
+      "_id": "req_res_cancelar",
+      "parentId": "fld_reservas",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/reservas/1/cancelar",
+      "name": "PUT /api/reservas/{codigo}/cancelar - Cancelar com Justificativa",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"motivo\": \"Cliente desistiu da viagem por motivos de saúde\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -800,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_pagamentos",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "6. Pagamentos",
+      "description": "Pagamentos e confirmação automática de reservas",
+      "metaSortKey": -500,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_pag_reserva",
+      "parentId": "fld_pagamentos",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/reservas/1/pagamentos",
+      "name": "POST /api/reservas/{codigo}/pagamentos - Pagar e Confirmar Reserva",
+      "description": "Registra pagamento APROVADO via PIX, alterando Reserva para RESERVADA e Veículo para RESERVADO",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"valor\": 480.00,\n  \"formaPagamento\": \"PIX\",\n  \"status\": \"APROVADO\",\n  \"codigoTransacao\": \"PIX-TX-20261130001\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_pag_listar",
+      "parentId": "fld_pagamentos",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/pagamentos",
+      "name": "GET /api/pagamentos - Listar Pagamentos Paginado",
+      "method": "GET",
+      "parameters": [
+        { "name": "page", "value": "0" },
+        { "name": "size", "value": "20" }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -900,
+      "_type": "request"
+    },
+    {
+      "_id": "fld_usuarios",
+      "parentId": "wrk_locadora_api",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "name": "7. Usuários (Admin)",
+      "description": "Gerenciamento restrito a Administradores (ROLE_ADMIN)",
+      "metaSortKey": -400,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_usr_criar",
+      "parentId": "fld_usuarios",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/usuarios",
+      "name": "POST /api/usuarios - Cadastrar Usuário",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Supervisor Regional\",\n  \"email\": \"supervisor@locadora.uea.edu.br\",\n  \"senha\": \"supervisor123\",\n  \"permissoes\": [\"ROLE_ATENDENTE\"]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -1000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_usr_listar",
+      "parentId": "fld_usuarios",
+      "modified": 1701300000000,
+      "created": 1701300000000,
+      "url": "{{ _.baseUrl }}/api/usuarios",
+      "name": "GET /api/usuarios - Listar Usuários",
+      "method": "GET",
+      "parameters": [
+        { "name": "page", "value": "0" },
+        { "name": "size", "value": "20" }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "metaSortKey": -900,
+      "_type": "request"
+    }
+  ]
+}

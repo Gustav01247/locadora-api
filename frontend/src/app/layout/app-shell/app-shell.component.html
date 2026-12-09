@@ -1,0 +1,116 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav
+    class="shell-sidenav"
+    [mode]="mobile() ? 'over' : 'side'"
+    [opened]="mobile() ? drawerAberto() : true"
+    (closedStart)="drawerAberto.set(false)"
+  >
+    <div class="sidenav-content">
+      <div class="sidenav-top">
+        <a [routerLink]="authService.rotaInicialPorPerfil()" class="brand-link" (click)="fecharMenuMobile()">
+          <mat-icon class="brand-icon" aria-hidden="true">directions_car</mat-icon>
+          <span class="brand-name">via</span>
+        </a>
+        <p class="brand-caption">LOCADORA DE VEÍCULOS</p>
+        <p class="section-caption">{{ secaoMenu() }}</p>
+
+        <nav class="nav-list" aria-label="Navegação principal">
+          @for (item of itensVisiveis(); track item.rota + item.rotulo) {
+            <a
+              class="nav-item"
+              [routerLink]="item.rota"
+              routerLinkActive="nav-item--active"
+              (click)="fecharMenuMobile()"
+            >
+              <mat-icon aria-hidden="true">{{ item.icone }}</mat-icon>
+              <span>{{ item.rotulo }}</span>
+            </a>
+          }
+        </nav>
+      </div>
+
+      <div class="sidenav-footer">
+        <button type="button" class="logout-link" (click)="sair()">
+          <mat-icon aria-hidden="true">logout</mat-icon>
+          <span>Sair da conta</span>
+        </button>
+        <p class="copyright">Via Locadora · 2026</p>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-main">
+    <header class="shell-topbar" [class.shell-topbar--mobile]="mobile()">
+      <div class="topbar-left">
+        @if (mobile()) {
+          @if (authService.isOperacional()) {
+            <button
+              mat-icon-button
+              type="button"
+              (click)="alternarMenuMobile()"
+              aria-label="Abrir menu de navegação"
+              class="mobile-top-icon"
+            >
+              <mat-icon>menu</mat-icon>
+            </button>
+          }
+          <a [routerLink]="authService.rotaInicialPorPerfil()" class="mobile-brand">
+            <mat-icon aria-hidden="true">directions_car</mat-icon>
+            <span>via</span>
+          </a>
+        } @else {
+          <div class="topbar-context">
+            <span class="context-brand">Área de trabalho</span>
+            <span class="context-sep">/</span>
+            <span class="context-page">{{ contextoAtual() }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="topbar-user">
+        @if (!mobile()) {
+          <mat-icon class="user-avatar" aria-hidden="true">person</mat-icon>
+          <div class="user-info">
+            <span class="user-email">{{ authService.email() }}</span>
+            <span class="user-role">{{ authService.rotuloPerfil() }}</span>
+          </div>
+        }
+        <button
+          mat-icon-button
+          type="button"
+          (click)="sair()"
+          [class.mobile-top-icon]="mobile()"
+          aria-label="Sair da conta"
+          title="Sair da conta"
+        >
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell-page-content" [class.shell-page-content--with-bottom-nav]="mobile() && authService.isCliente()">
+      <router-outlet />
+    </main>
+
+    @if (mobile() && authService.isCliente()) {
+      <nav class="mobile-bottom-nav" aria-label="Navegação rápida do cliente">
+        <a
+          class="bottom-nav-item"
+          routerLink="/veiculos"
+          routerLinkActive="bottom-nav-item--active"
+        >
+          <mat-icon aria-hidden="true">directions_car</mat-icon>
+          <span>Veículos</span>
+        </a>
+        <a
+          class="bottom-nav-item"
+          routerLink="/reservas"
+          routerLinkActive="bottom-nav-item--active"
+        >
+          <mat-icon aria-hidden="true">event_note</mat-icon>
+          <span>Minhas reservas</span>
+        </a>
+      </nav>
+    }
+  </mat-sidenav-content>
+</mat-sidenav-container>
