@@ -1,6 +1,16 @@
 # Locadora de Veículos (Via) — Monorepositório Backend + Frontend
 
-Aplicação full-stack de locação de veículos estruturada em monorepositório com API REST **Spring Boot 4 / Java 21** ([backend/](file:///c:/Users/souza/Downloads/workspace/locadora-api/backend)) e interface web **Angular 21 LTS + Angular Material** ([frontend/](file:///c:/Users/souza/Downloads/workspace/locadora-api/frontend)).
+Aplicação full-stack de locação de veículos estruturada em monorepositório com API REST **Spring Boot 4 / Java 21** ([backend/](backend/)) e interface web **Angular 21 LTS + Angular Material** ([frontend/](frontend/)).
+
+---
+
+## 📄 Documentação, Relatório e Protótipo
+
+- **Relatório Técnico (PDF hospedado no repositório):** [docs/relatorio-tecnico-locadora-api.pdf](docs/relatorio-tecnico-locadora-api.pdf)
+- **Protótipo no Figma:** [Visualizar design no Figma](https://www.figma.com/design/zlpZnNYesqQtGFaMGyLP6t/Sem-t%C3%ADtulo?node-id=0-1&m=dev)
+- **Artefatos Spec Kit:** [specs/](specs/) e [.specify/](.specify/)
+- **Scripts SQL:** [data.sql](backend/src/main/resources/data.sql) e migrações Flyway em [backend/src/main/resources/db/migration/](backend/src/main/resources/db/migration/)
+- **Outros documentos:** [model_diagram.jpg](docs/model_diagram.jpg), [mapa-frames-figma.md](docs/mapa-frames-figma.md) e [insomnia_collection.json](docs/insomnia_collection.json)
 
 ---
 
@@ -8,28 +18,45 @@ Aplicação full-stack de locação de veículos estruturada em monorepositório
 
 ```text
 locadora-api/
-├── backend/              # API Spring Boot, JPA/Hibernate, Flyway (V1..V3), Security JWT e testes
-│   ├── src/main/resources/*.properties
+├── backend/              # API Spring Boot, JPA/Hibernate, Flyway (V1..V3), data.sql, Security JWT e testes
+│   ├── src/main/resources/db/migration/  # Scripts SQL (V1__criar_tabelas.sql .. V3__vincular_usuario_cliente.sql)
 │   └── Dockerfile        # Build multi-stage JDK 21 -> JRE Alpine non-root
 ├── frontend/             # SPA Angular standalone, Angular Material e proxy /api
 │   ├── nginx.conf        # Reverse proxy /api/ -> api:8080 e fallback SPA index.html
 │   └── Dockerfile        # Build Node 22 Alpine -> Nginx Alpine
 ├── specs/                # Especificações Spec Kit (001-vehicle-rental-api, 002-vehicle-rental-frontend)
-├── docs/                 # Diagramas, mapa de telas Figma e coleções
+├── docs/                 # Relatório técnico em PDF, diagramas, mapa Figma e coleção Insomnia
 └── compose.yaml          # Orquestração PostgreSQL (db) + API (api) + Nginx (frontend)
 ```
 
 ---
 
-## 🔐 Perfis e Credenciais (`perfil dev`)
+## ✅ Pré-requisitos
 
-Autenticação stateless JWT (`HS256`, expiração de 15 minutos, claim `roles`), mantida **exclusivamente em memória** no frontend (recarregar a página exige novo login):
+- **Execução local (`perfil dev`):**
+  - **Java 21 LTS** (ou uso direto do Maven Wrapper `./mvnw` / `.\mvnw.cmd`)
+  - **Node.js 22+** e **npm**
+- **Execução com Docker (`perfil prod`):**
+  - **Docker** e **Docker Compose** (`docker compose`)
+
+---
+
+## 🔐 Perfis, Credenciais e Endereços (`perfil dev`)
+
+Autenticação stateless JWT (`HS256`, expiração de 15 minutos, claim `roles`), mantida **exclusivamente em memória** no frontend (recarregar a página exige novo login). Novos clientes também podem realizar autocadastro pela rota `/cadastro`.
 
 | Perfil | E-mail (`dev`) | Senha | Escopo principal |
 |---|---|---|---|
-| **Admin** | `admin@locadora.uea.edu.br` | `admin123` | Acesso irrestrito, incluindo `/api/usuarios` e manutenção de `/api/categorias` |
-| **Atendente** | `atendente@locadora.uea.edu.br` | `atendente123` | Consulta categorias; gerencia veículos, clientes, reservas, retiradas e devoluções |
-| **Cliente** | `cliente@locadora.uea.edu.br` | `cliente123` | Consulta catálogo disponível e cria/acompanha/cancela apenas as próprias reservas |
+| **Admin** | `admin@gmail.com` | `admin123` | Acesso irrestrito, incluindo `/api/usuarios`, `/api/categorias` e métricas financeiras |
+| **Atendente** | `atendente@gmail.com` | `atendente123` | Consulta categorias e agências; gerencia veículos, clientes, reservas, vistorias e métricas |
+| **Cliente** | `cliente@gmail.com` | `cliente123` | Consulta catálogo disponível, favoritos e cria/paga/cancela apenas as próprias reservas |
+
+### Endereços Principais (`dev`)
+
+- **Frontend Angular:** `http://localhost:4200`
+- **Swagger UI (OpenAPI):** `http://localhost:8080/swagger-ui.html`
+- **API REST:** `http://localhost:8080/api`
+- **H2 Console:** `http://localhost:8080/h2-console` (JDBC: `jdbc:h2:mem:locadoradb`)
 
 ---
 
@@ -44,7 +71,7 @@ Autenticação stateless JWT (`HS256`, expiração de 15 minutos, claim `roles`)
   ```
   Swagger UI (`dev`): `http://localhost:8080/swagger-ui.html`.
 
-- **Frontend Angular (porta padrão `4200`, proxy em [proxy.conf.json](file:///c:/Users/souza/Downloads/workspace/locadora-api/frontend/proxy.conf.json))**:
+- **Frontend Angular (porta padrão `4200`, proxy em [proxy.conf.json](frontend/proxy.conf.json))**:
   ```powershell
   cd frontend
   npm ci
